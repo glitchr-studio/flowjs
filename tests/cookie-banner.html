@@ -63,7 +63,7 @@
         var banner = Cookie.banner();
         H.check(banner !== null && banner.isConnected && banner.hidden === false && banner.classList.contains('cookie-banner') && banner.classList.contains('is-open') && banner.classList.contains('is-pending'), 'a first visit: the banner shows by itself', banner && banner.className);
         var summary = q('summary');
-        H.check(summary.getAttribute('role') === 'dialog' && summary.getAttribute('aria-label') === 'Cookies' && summary.getAttribute('aria-live') === 'polite', 'a labelled dialog, announced politely');
+        H.check(summary.getAttribute('role') === 'dialog' && summary.getAttribute('aria-label') === 'Cookies' && !summary.hasAttribute('aria-live'), 'a labelled dialog, no live region: its countdown would be read out at every second');
         H.check(document.activeElement === document.body, 'that does not take the focus', document.activeElement.tagName);
         H.check(q('text', 'title').textContent === 'A question' && $id('privacy') !== null && q('accept').textContent === 'Agree' && q('refuse').textContent === 'Decline' && q('customize').textContent === 'Choose', 'with the site\'s words - a link among them');
         H.check(q('details').hidden === true && q('countdown').hidden === true && !banner.classList.contains('is-counting'), 'the detailed section closed, and no countdown: none was asked for');

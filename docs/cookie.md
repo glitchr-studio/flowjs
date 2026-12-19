@@ -442,8 +442,9 @@ when given, else `prefix` + `-` + the name):
 | `active` | `data-cookie-active` | set on an inert element once woken |
 | `config` | `data-cookie-config` | read: a page's configuration block (`data-cookie-config` is looked for whatever the prefix) |
 
-The module also sets, for screen readers: `role="dialog"`, `aria-live="polite"` and
-`aria-label` (`texts.label`) on the question, unless they are there; on the detailed section
+The module also sets, for screen readers: `role="dialog"` and `aria-label` (`texts.label`)
+on the question, unless they are there - no `aria-live`: its countdown would be read out at
+every second; on the detailed section
 `role="dialog"`, `aria-modal="true"`, `tabindex="-1"` and `aria-label` (`texts.detailsLabel`,
 else `texts.detailsTitle`, else `texts.label`); `aria-expanded` on the `customize` buttons; on
 each switch `role="switch"`, `aria-describedby` (the description, given an `id` made from the
@@ -502,7 +503,7 @@ categories (`necessary`, required, with `PHPSESSID`; `analytics`, with `_pk_*` f
 
 ```html
 <div data-cookie-banner="" class="cookie-banner is-pending is-open is-counting">
-  <div data-cookie-summary="" class="cookie-summary" role="dialog" aria-label="Les cookies" aria-live="polite">
+  <div data-cookie-summary="" class="cookie-summary" role="dialog" aria-label="Les cookies">
     <p data-cookie-text="text" class="cookie-text">Le site ne garde que ce qui le fait marcher.</p>
     <p data-cookie-countdown="" class="cookie-countdown">Sans réponse, ce choix est retenu dans <span data-cookie-count="" class="cookie-count is-tick">9</span> s.</p>
     <div class="cookie-actions">
@@ -702,8 +703,9 @@ decide otherwise: an explicit choice wins.
 
 ### Accessibility
 
-The banner is a labelled dialog, announced politely when it shows, and does
-not take the focus. The detailed section is a modal dialog: the focus goes
+The banner is a labelled dialog that does not take the focus. It is no live
+region: its countdown would be read out at every second, and a page has one
+live region less (Safari's accessibility audit warns from two on). The detailed section is a modal dialog: the focus goes
 into it, <kbd>Tab</kbd> stays inside, <kbd>Escape</kbd> closes it, and the
 focus goes back to what opened it. A switch is a checkbox with
 `role="switch"`, operated with <kbd>Space</kbd>, described by its

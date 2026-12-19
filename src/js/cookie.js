@@ -1068,7 +1068,6 @@
             if (!el.hasAttribute('aria-label') && !el.hasAttribute('aria-labelledby') && typeof wording === 'string') el.setAttribute('aria-label', wording);
         };
         label(summary, texts.label);
-        if (!summary.hasAttribute('aria-live')) summary.setAttribute('aria-live', 'polite');
         if (details) {
             label(details, texts.detailsLabel || texts.detailsTitle || texts.label);
             details.setAttribute('aria-modal', 'true');

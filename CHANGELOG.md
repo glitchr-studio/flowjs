@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.6.6
+
+### Changed
+
+- **cookie** - The question is no longer made a live region (`aria-live="polite"` is not written on
+  it): its countdown was read out at every second, and Safari's accessibility audit warned of one
+  more live region on every page. It is still a labelled `role="dialog"` that does not take the
+  focus; a site that wants it announced writes `aria-live` on it, which the module keeps.
+
 ## 1.6.5
 
 ### Fixed
